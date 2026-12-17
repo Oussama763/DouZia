@@ -1,0 +1,44 @@
+title: Descente de gradient
+description: Choisissez le pas, le momentum et le bruit (SGD) ; observez convergence, oscillations et divergence.
+script: sims/gradient.js
+---
+<p>La descente de gradient minimise une fonction $f(w)$ en avançant dans la direction opposée au gradient. Avec momentum β, on accumule une « vitesse » :</p>
+
+$$v_{t+1} = \beta\, v_t - \eta\, \nabla f(w_t) \qquad w_{t+1} = w_t + v_{t+1}$$
+
+<p>Avec β = 0 on retrouve la descente simple $w_{t+1} = w_t - \eta \nabla f(w_t)$. Le curseur « bruit » remplace le vrai gradient par une estimation bruitée, comme en descente de gradient stochastique (SGD), où le gradient est calculé sur un seul exemple ou un mini-lot.</p>
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Lignes de niveau et trajectoire"></canvas>
+    <canvas id="cv2" aria-label="Valeur de f au fil des itérations"></canvas>
+  </div>
+  <div class="ctrls">
+    <label>Fonction <select id="fn">
+      <option value="bowl">Quadratique bien conditionnée</option>
+      <option value="ill">Quadratique mal conditionnée</option>
+      <option value="rosen">Rosenbrock (vallée courbe)</option>
+      <option value="multi">Plusieurs minima locaux</option>
+    </select></label>
+    <label>Pas η <input type="range" id="eta" min="-3" max="0.2" step="0.05" value="-1"><output></output></label>
+    <label>Momentum β <input type="range" id="beta" min="0" max="0.98" step="0.02" value="0"><output></output></label>
+    <label>Bruit (SGD) <input type="range" id="noise" min="0" max="2" step="0.1" value="0"><output></output></label>
+  </div>
+  <div class="ctrls">
+    <button class="b" id="run">Lancer</button><button class="b alt" id="step">Un pas</button><button class="b alt" id="reset">Recommencer</button>
+    <span class="small">Cliquez sur la carte pour choisir le point de départ.</span>
+  </div>
+  <div class="readout"><span>itération <b id="it"></b></span><span>f(w) = <b id="fv"></b></span><span>w = <b id="pos"></b></span></div>
+  <p class="small" id="msg"></p>
+</div>
+
+<h3 id="experiences">Expériences</h3>
+<ol>
+  <li><strong>Choix du pas.</strong> Sur la quadratique bien conditionnée, f(w) = ‖w‖², le gradient vaut 2w : la descente converge si η &lt; 1 et diverge au-delà. Essayez η = 0,1, puis 0,9 (oscillations), puis 1,2 (divergence).</li>
+  <li><strong>Mauvais conditionnement.</strong> Sur 0,5x² + 10y², le pas maximal est imposé par la direction raide (η &lt; 0,1) : la descente zigzague et avance très lentement selon x. Ajoutez un momentum β ≈ 0,8 : les zigzags s'amortissent et la convergence accélère nettement.</li>
+  <li><strong>Rosenbrock.</strong> La vallée est facile à trouver, mais le fond est presque plat : des centaines d'itérations sont nécessaires sans momentum.</li>
+  <li><strong>Minima locaux.</strong> Selon le point de départ, la descente aboutit à des minima différents. Le bruit de la SGD peut aider à sortir d'un mauvais bassin.</li>
+  <li><strong>SGD.</strong> Avec du bruit, la trajectoire ne converge plus exactement : elle tourne autour du minimum. C'est pourquoi on fait décroître le pas au cours de l'apprentissage.</li>
+</ol>
+
+<p>Fiche associée : <a href="../modeles/descente-gradient.html">descente de gradient et SGD</a>.</p>

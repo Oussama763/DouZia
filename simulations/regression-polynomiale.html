@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Régression polynomiale et surapprentissage · DouZia</title>
+<meta name="description" content="Faites varier le degré, la taille de l&#x27;échantillon et la régularisation ; suivez erreur d&#x27;entraînement et de validation.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script><script src="../assets/js/sims/common.js" defer></script><script src="../assets/js/sims/regression.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html" aria-current=page>Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <a href="index.html">Simulations</a> / <span>Régression polynomiale et surapprentissage</span></nav>
+<article class="page">
+<h1>Régression polynomiale et surapprentissage</h1>
+
+<p>On observe <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> points bruités d'une fonction cible <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> : <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span> avec <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.14736em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. On ajuste un polynôme de degré <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> par moindres carrés, éventuellement pénalisé (ridge) :</p>
+
+
+
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05764em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.0921em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathbb mtight">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.782em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop"><span class="mord mathrm" style="margin-right:0.01389em;">arg</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0352em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.404em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord"><span class="delimsizing size1">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.054em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mord">∥</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+
+
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Données et polynôme ajusté"></canvas>
+    <canvas id="cv2" aria-label="Erreurs en fonction du degré"></canvas>
+  </div>
+  <div class="legend"><span><i style="background:var(--c1)"></i>entraînement</span><span><i style="background:var(--c3)"></i>validation (100 points)</span><span><i style="background:var(--c2)"></i>polynôme h<sub>S</sub></span><span><i style="background:var(--muted)"></i>cible f</span></div>
+  <div class="ctrls">
+    <label>Degré d <input type="range" id="deg" min="0" max="12" value="3"><output></output></label>
+    <label>m <input type="range" id="m" min="5" max="100" value="15"><output></output></label>
+    <label>Bruit σ <input type="range" id="sig" min="0" max="80" value="25"><output></output></label>
+    <label>λ <input type="range" id="lam" min="-12" max="1" value="-12"><output></output></label>
+  </div>
+  <div class="ctrls">
+    <button class="b alt" id="new">Nouvel échantillon</button>
+    <label><input type="checkbox" id="showVal"> Afficher les points de validation</label>
+  </div>
+  <div class="readout">
+    <span>L<sub>S</sub> = <b id="etr"></b></span><span>L<sub>V</sub> = <b id="eva"></b></span>
+    <span>écart = <b id="gap"></b></span><span>‖w‖ = <b id="norm"></b></span>
+    <span>meilleur degré (validation) = <b id="best"></b></span>
+  </div>
+  <p class="small">Diagnostic : <b id="verdict"></b></p>
+</div>
+
+<h3 id="experiences">Expériences à faire</h3>
+<ol>
+  <li><strong>Sous-apprentissage.</strong> Degré 0 ou 1 : la droite ne peut pas suivre la sinusoïde. L<sub>S</sub> et L<sub>V</sub> sont toutes deux grandes : c'est le <em>biais</em>.</li>
+  <li><strong>Surapprentissage.</strong> m = 15, degré 10 à 12 : le polynôme passe presque par tous les points (L<sub>S</sub> ≈ 0) mais oscille violemment entre eux ; L<sub>V</sub> explose. C'est la <em>variance</em>. Notez que ‖w‖ devient énorme.</li>
+  <li><strong>Plus de données.</strong> Gardez le degré 10 et montez m à 100 : le surapprentissage disparaît presque. La complexité de l'échantillon compense celle du modèle (chapitre 5).</li>
+  <li><strong>Régularisation.</strong> Revenez à m = 15, degré 12, puis augmentez λ jusqu'à 1e−4 ou 1e−3 : la courbe se lisse et L<sub>V</sub> chute. Trop de λ (1e0) ramène au sous-apprentissage.</li>
+  <li><strong>Bruit.</strong> Avec σ = 0, même un degré élevé généralise assez bien ; avec σ = 0,6, le meilleur degré baisse. On ne peut pas faire mieux que l'erreur σ² (bruit irréductible).</li>
+</ol>
+
+<p>Le graphique de droite est la <strong>courbe de sélection de modèle</strong> du chapitre 7 : l'erreur d'entraînement décroît toujours avec le degré, l'erreur de validation forme une cuvette dont le minimum indique le bon modèle.</p>
+
+<p>Cours associé : <a href="../cours/chapitre-5.html">chapitre 5, biais / variance</a> · <a href="../cours/chapitre-7.html">chapitre 7, validation</a> · <a href="../modeles/regularisation.html">fiche Régularisation</a>.</p>
+
+</article>
+<nav class="prevnext"><a class="prev" href="perceptron.html"><small>Précédent</small>Perceptron (PLA) et Pocket</a><a class="next" href="biais-variance.html"><small>Suivant</small>Biais, variance et bruit</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

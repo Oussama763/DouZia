@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descente de gradient · DouZia</title>
+<meta name="description" content="Choisissez le pas, le momentum et le bruit (SGD) ; observez convergence, oscillations et divergence.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script><script src="../assets/js/sims/common.js" defer></script><script src="../assets/js/sims/gradient.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html" aria-current=page>Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <a href="index.html">Simulations</a> / <span>Descente de gradient</span></nav>
+<article class="page">
+<h1>Descente de gradient</h1>
+
+<p>La descente de gradient minimise une fonction <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">)</span></span></span></span> en avançant dans la direction opposée au gradient. Avec momentum β, on accumule une « vitesse » :</p>
+
+
+
+<div class="math-block multi"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∇</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+
+
+
+<p>Avec β = 0 on retrouve la descente simple <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mord">∇</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. Le curseur « bruit » remplace le vrai gradient par une estimation bruitée, comme en descente de gradient stochastique (SGD), où le gradient est calculé sur un seul exemple ou un mini-lot.</p>
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Lignes de niveau et trajectoire"></canvas>
+    <canvas id="cv2" aria-label="Valeur de f au fil des itérations"></canvas>
+  </div>
+  <div class="ctrls">
+    <label>Fonction <select id="fn">
+      <option value="bowl">Quadratique bien conditionnée</option>
+      <option value="ill">Quadratique mal conditionnée</option>
+      <option value="rosen">Rosenbrock (vallée courbe)</option>
+      <option value="multi">Plusieurs minima locaux</option>
+    </select></label>
+    <label>Pas η <input type="range" id="eta" min="-3" max="0.2" step="0.05" value="-1"><output></output></label>
+    <label>Momentum β <input type="range" id="beta" min="0" max="0.98" step="0.02" value="0"><output></output></label>
+    <label>Bruit (SGD) <input type="range" id="noise" min="0" max="2" step="0.1" value="0"><output></output></label>
+  </div>
+  <div class="ctrls">
+    <button class="b" id="run">Lancer</button><button class="b alt" id="step">Un pas</button><button class="b alt" id="reset">Recommencer</button>
+    <span class="small">Cliquez sur la carte pour choisir le point de départ.</span>
+  </div>
+  <div class="readout"><span>itération <b id="it"></b></span><span>f(w) = <b id="fv"></b></span><span>w = <b id="pos"></b></span></div>
+  <p class="small" id="msg"></p>
+</div>
+
+<h3 id="experiences">Expériences</h3>
+<ol>
+  <li><strong>Choix du pas.</strong> Sur la quadratique bien conditionnée, f(w) = ‖w‖², le gradient vaut 2w : la descente converge si η &lt; 1 et diverge au-delà. Essayez η = 0,1, puis 0,9 (oscillations), puis 1,2 (divergence).</li>
+  <li><strong>Mauvais conditionnement.</strong> Sur 0,5x² + 10y², le pas maximal est imposé par la direction raide (η &lt; 0,1) : la descente zigzague et avance très lentement selon x. Ajoutez un momentum β ≈ 0,8 : les zigzags s'amortissent et la convergence accélère nettement.</li>
+  <li><strong>Rosenbrock.</strong> La vallée est facile à trouver, mais le fond est presque plat : des centaines d'itérations sont nécessaires sans momentum.</li>
+  <li><strong>Minima locaux.</strong> Selon le point de départ, la descente aboutit à des minima différents. Le bruit de la SGD peut aider à sortir d'un mauvais bassin.</li>
+  <li><strong>SGD.</strong> Avec du bruit, la trajectoire ne converge plus exactement : elle tourne autour du minimum. C'est pourquoi on fait décroître le pas au cours de l'apprentissage.</li>
+</ol>
+
+<p>Fiche associée : <a href="../modeles/descente-gradient.html">descente de gradient et SGD</a>.</p>
+
+</article>
+<nav class="prevnext"><a class="prev" href="complexite-echantillon.html"><small>Précédent</small>Complexité d&#x27;échantillon et Hoeffding</a><a class="next" href="knn.html"><small>Suivant</small>k plus proches voisins</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

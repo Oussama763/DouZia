@@ -1,0 +1,42 @@
+title: Complexité d'échantillon et Hoeffding
+description: Calculez combien de données il faut pour une précision ε et une confiance 1 − δ ; vérifiez Hoeffding par l'expérience.
+script: sims/complexite.js
+---
+<h3 id="calculateur">Calculateur : combien de données faut-il ?</h3>
+<p>Choisissez la précision ε, la probabilité d'échec δ, la taille de la classe |H| (cas fini) ou sa dimension VC d (cas infini). Les bornes sont celles des chapitres 2 à 4 et 7.</p>
+
+<div class="sim">
+  <div class="ctrls">
+    <label>ε <input type="range" id="eps" min="0.01" max="0.3" step="0.01" value="0.05"><output></output></label>
+    <label>δ <input type="range" id="del" min="0.001" max="0.2" step="0.001" value="0.05"><output></output></label>
+    <label>|H| <input type="range" id="H" min="1" max="30" step="1" value="3"><output></output></label>
+    <label>d<sub>VC</sub> <input type="range" id="d" min="1" max="100" value="10"><output></output></label>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Cadre</th><th>Borne</th><th>m minimal</th></tr></thead><tbody id="res"></tbody></table></div>
+  <canvas id="cv" aria-label="m nécessaire en fonction de ε"></canvas>
+</div>
+
+<ul>
+  <li>Passer du cadre réalisable (PAC) au cadre agnostique (APAC) fait passer la dépendance de 1/ε à <strong>1/ε²</strong> : diviser ε par 2 multiplie m par 4.</li>
+  <li>La dépendance en |H| et en δ est seulement <strong>logarithmique</strong> : multiplier |H| par 1000 n'ajoute que ln(1000) ≈ 6,9 au numérateur.</li>
+  <li>Les bornes VC sont données « à constante près » (C = 1) : elles indiquent l'ordre de grandeur, pas une valeur exacte.</li>
+</ul>
+
+<h3 id="hoeffding">Expérience : l'inégalité de Hoeffding</h3>
+<p>On tire m variables de Bernoulli de paramètre p (par exemple : « h se trompe sur l'exemple i », avec $p = L_D(h)$). La moyenne empirique joue le rôle de $L_S(h)$. On répète l'expérience 2000 fois et on compte la proportion de fois où elle s'écarte de p de plus de ε, à comparer à la borne :</p>
+
+$$\mathbb{P}\big[\,|L_S(h) - L_D(h)| > \varepsilon\,\big] \le 2\,e^{-2m\varepsilon^2}$$
+
+<div class="sim">
+  <div class="ctrls">
+    <label>m <input type="range" id="hm" min="5" max="500" value="50"><output></output></label>
+    <label>p <input type="range" id="hp" min="0.05" max="0.95" step="0.05" value="0.3"><output></output></label>
+    <label>ε <input type="range" id="heps" min="0.01" max="0.3" step="0.01" value="0.1"><output></output></label>
+    <button class="b" id="hrun">Relancer 2000 expériences</button>
+  </div>
+  <canvas id="cv2" aria-label="Histogramme des moyennes empiriques"></canvas>
+  <div class="readout"><span>proportion observée hors de [p − ε, p + ε] : <b id="hobs"></b></span><span>borne de Hoeffding : <b id="hbound"></b></span></div>
+</div>
+<p>La proportion observée (barres orange) reste toujours sous la borne : Hoeffding est vrai pour toute loi à valeurs dans [0, 1], donc souvent pessimiste. Quand m augmente, l'histogramme se resserre autour de p et la borne décroît exponentiellement.</p>
+
+<p>Cours associé : <a href="../cours/chapitre-2.html">chapitre 2, PAC</a> · <a href="../cours/chapitre-3.html">chapitre 3, convergence uniforme</a> · <a href="../cours/chapitre-4.html">chapitre 4, théorème fondamental</a>.</p>

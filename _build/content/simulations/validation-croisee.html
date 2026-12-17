@@ -1,0 +1,38 @@
+title: Validation croisée k-fold
+description: Découpez l'échantillon en k plis, suivez chaque itération et choisissez le degré par validation croisée.
+script: sims/validation-croisee.js
+---
+<p>Avec peu de données, on ne peut pas se permettre de réserver un gros ensemble de validation. La validation croisée k-fold découpe S en k plis $S_1, \dots, S_k$ ; pour chaque pli, on entraîne sur les k − 1 autres et on mesure l'erreur sur le pli laissé de côté :</p>
+
+$$\text{erreur}(\theta) = \frac{1}{k}\sum_{i=1}^{k} L_{S_i}\big(A(S \setminus S_i;\, \theta)\big) \qquad \theta^* = \arg\min_{\theta} \text{erreur}(\theta)$$
+
+<p>Ici le paramètre θ est le degré du polynôme.</p>
+
+<div class="sim">
+  <canvas id="cv" aria-label="Données et polynôme de l'itération courante"></canvas>
+  <canvas id="folds" aria-label="Répartition des plis"></canvas>
+  <div class="legend"><span><i style="background:var(--c1)"></i>entraînement (S \ S<sub>i</sub>)</span><span><i style="background:var(--c3)"></i>pli de validation S<sub>i</sub></span><span><i style="background:var(--c2)"></i>polynôme appris</span></div>
+  <div class="ctrls">
+    <button class="b" id="next">Itération suivante</button>
+    <button class="b alt" id="new">Nouvel échantillon</button>
+    <label>Degré <input type="range" id="deg" min="0" max="10" value="3"><output></output></label>
+    <label>k <input type="range" id="k" min="2" max="30" value="5"><output></output></label>
+    <label>m <input type="range" id="m" min="10" max="80" value="30"><output></output></label>
+  </div>
+  <div class="readout">
+    <span>itération <b id="itn"></b></span><span>erreur sur S<sub>i</sub> = <b id="efold"></b></span>
+    <span>erreur CV (ce degré) = <b id="ecv"></b></span><span>degré choisi θ* = <b id="best"></b></span>
+    <span>vraie erreur de θ* = <b id="etest"></b></span>
+  </div>
+  <canvas id="cv2" aria-label="Erreur de validation croisée selon le degré"></canvas>
+</div>
+
+<h3 id="a-retenir">À retenir</h3>
+<ul>
+  <li>Chaque point sert <strong>exactement une fois</strong> en validation et k − 1 fois en entraînement.</li>
+  <li>La courbe CV (violette) suit de près la vraie erreur de test (pointillés), calculée ici sur 400 points que l'algorithme ne voit jamais : la validation croisée est une bonne estimation de L<sub>D</sub>.</li>
+  <li>Poussez k jusqu'à m : c'est le <strong>leave-one-out</strong>. L'estimation est moins biaisée mais coûte m entraînements.</li>
+  <li>Le modèle final est <strong>réentraîné sur tout S</strong> avec le degré θ* choisi.</li>
+</ul>
+
+<p>Cours associé : <a href="../cours/chapitre-7.html">chapitre 7</a>.</p>

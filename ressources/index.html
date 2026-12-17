@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ressources · DouZia</title>
+<meta name="description" content="Le livre de référence chapitre par chapitre, les cours en vidéo, la documentation et les outils Python.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html" aria-current=page>Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <span>Ressources</span></nav>
+<article class="page">
+<h1>Ressources</h1>
+<details class="toc" open><summary>Sommaire</summary><ol><li><a href="#le-livre-de-référence">Le livre de référence</a></li><li><a href="#cours-en-vidéo">Cours en vidéo</a></li><li><a href="#outils-pour-les-tp">Outils pour les TP</a></li><li><a href="#jeux-de-données-pour-s-entraîner">Jeux de données pour s'entraîner</a></li><li><a href="#mini-tp-vérifier-la-théorie-avec-scikit-learn">Mini-TP : vérifier la théorie avec scikit-learn</a></li></ol></details>
+<h3 id="le-livre-de-référence">Le livre de référence</h3>
+<p><strong>Shai Shalev-Shwartz et Shai Ben-David, <em>Understanding Machine Learning: From Theory to Algorithms</em>, Cambridge University Press, 2014.</strong> Les auteurs en proposent une version PDF gratuite pour un usage personnel : <a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf">télécharger le livre</a> (2,6 Mo). Le cours en suit la partie I ; les fiches modèles s'appuient sur les parties II et III.</p>
+<p>Les liens ci-dessous ouvrent le PDF directement à la bonne page (si votre navigateur le permet).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Notre cours</th>
+<th>Chapitre du livre</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../cours/chapitre-1.html">Ch. 1 — Introduction</a></td>
+<td>1. Introduction</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=19">19</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-2.html">Ch. 2 — ERM, PAC, APAC</a></td>
+<td>2. A Gentle Start · 3. A Formal Learning Model</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=33">33</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-3.html">Ch. 3 — Convergence uniforme</a></td>
+<td>4. Learning via Uniform Convergence</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=54">54</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-4.html">Ch. 4 — Classes infinies, VC</a></td>
+<td>5.1 No-Free-Lunch · 6. The VC-Dimension</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=60">60</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-5.html">Ch. 5 — Biais / variance</a></td>
+<td>5.2 Error Decomposition</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=64">64</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-6.html">Ch. 6 — Non uniforme, SRM, MDL</a></td>
+<td>7. Nonuniform Learnability</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=83">83</a></td>
+</tr>
+<tr>
+<td><a href="../cours/chapitre-7.html">Ch. 7 — Validation</a></td>
+<td>11. Model Selection and Validation</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=144">144</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/perceptron.html">Perceptron</a>, <a href="../modeles/regression.html">régressions</a></td>
+<td>9. Linear Predictors</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=117">117</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/regularisation.html">Régularisation</a></td>
+<td>12. Convex Learning Problems · 13. Regularization and Stability</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=156">156</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/descente-gradient.html">Descente de gradient</a></td>
+<td>14. Stochastic Gradient Descent</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=184">184</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/svm-noyaux.html">SVM et noyaux</a></td>
+<td>15. Support Vector Machines · 16. Kernel Methods</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=202">202</a></td>
+</tr>
+<tr>
+<td>Classification multi-classe</td>
+<td>17. Multiclass, Ranking…</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=227">227</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/knn-arbres.html">Arbres, k-NN</a></td>
+<td>18. Decision Trees · 19. Nearest Neighbor</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=250">250</a></td>
+</tr>
+<tr>
+<td><a href="../modeles/reseaux-neurones.html">Réseaux de neurones</a></td>
+<td>20. Neural Networks</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=268">268</a></td>
+</tr>
+<tr>
+<td>Boosting (hors programme)</td>
+<td>10. Boosting</td>
+<td><a href="https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=130">130</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Chaque chapitre du livre se termine par des exercices : un bon complément à nos <a href="../exercices/index.html">exercices corrigés</a>.</p>
+<p><strong>Autre livre conseillé</strong> : Yaser S. Abu-Mostafa, Malik Magdon-Ismail et Hsuan-Tien Lin, <em>Learning from Data</em>, AMLBook, 2012. Plus court et plus intuitif, il présente la dimension VC, le biais / variance et la validation avec beaucoup de figures.</p>
+<h3 id="cours-en-vidéo">Cours en vidéo</h3>
+<ul>
+<li><strong>Learning from Data</strong> (Caltech, Y. Abu-Mostafa) : 18 cours qui suivent le livre du même nom. <a href="https://www.youtube.com/watch?v=mbyG85GZ0PI&amp;list=PLnIDYuXHkit4LcWjDe0EwlE57WiGlBs08">Liste de lecture YouTube</a>.</li>
+<li><strong>Understanding Machine Learning</strong> (S. Ben-David) : cours de l'auteur du livre de référence. <a href="https://www.youtube.com/watch?v=b5NlRg8SjZg&amp;list=PLFze15KrfxbH8SE4FgOHpMSY1h5HiRLMm">Liste de lecture YouTube</a>.</li>
+</ul>
+<p>Astuce connexion faible : dans YouTube, réglez la qualité sur 144p ou 240p ; pour un cours au tableau, c'est suffisant.</p>
+<h3 id="outils-pour-les-tp">Outils pour les TP</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Usage</th>
+<th>Lien</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python + NumPy</td>
+<td>Calcul matriciel, implémenter les algorithmes à la main</td>
+<td><a href="https://numpy.org/doc/stable/">numpy.org</a></td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>Tous les modèles classiques, validation croisée, pipelines</td>
+<td><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td>Graphiques, frontières de décision, courbes d'apprentissage</td>
+<td><a href="https://matplotlib.org/stable/">matplotlib.org</a></td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>Chargement et nettoyage de données tabulaires</td>
+<td><a href="https://pandas.pydata.org/docs/">pandas.pydata.org</a></td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>Réseaux de neurones, GPU</td>
+<td><a href="https://pytorch.org/tutorials/">pytorch.org</a></td>
+</tr>
+<tr>
+<td>Jupyter</td>
+<td>Carnets interactifs pour les TP</td>
+<td><a href="https://jupyter.org/">jupyter.org</a></td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>Jupyter en ligne avec GPU gratuit, rien à installer</td>
+<td><a href="https://colab.research.google.com/">colab.research.google.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Travailler hors ligne.</strong> Installez Python et les bibliothèques quand vous avez une bonne connexion : <code>pip install numpy scipy scikit-learn matplotlib pandas jupyter</code>. La documentation de scikit-learn est aussi téléchargeable en PDF depuis son site.</p>
+<h3 id="jeux-de-données-pour-s-entraîner">Jeux de données pour s'entraîner</h3>
+<ul>
+<li><strong>Intégrés à scikit-learn</strong> (aucun téléchargement) : <code>load_iris</code>, <code>load_digits</code> (chiffres manuscrits 8 × 8, proche de l'exemple du chapitre 1), <code>load_breast_cancer</code>, <code>load_diabetes</code>, <code>make_moons</code>, <code>make_classification</code>.</li>
+<li><strong>UCI Machine Learning Repository</strong> : dont le jeu <em>Statlog German Credit</em>, exactement l'exemple « crédit bancaire » du chapitre 1. <a href="https://archive.ics.uci.edu/">archive.ics.uci.edu</a></li>
+<li><strong>MNIST</strong> : 70 000 chiffres manuscrits 28 × 28, via <code>sklearn.datasets.fetch_openml("mnist_784")</code>.</li>
+<li><strong>Kaggle</strong> : compétitions et jeux de données commentés. <a href="https://www.kaggle.com/datasets">kaggle.com</a></li>
+</ul>
+<h3 id="mini-tp-vérifier-la-théorie-avec-scikit-learn">Mini-TP : vérifier la théorie avec scikit-learn</h3>
+<pre><code class="language-python">import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.model_selection import learning_curve
+from sklearn.svm import SVC
+
+X, y = load_digits(return_X_y=True)
+sizes, tr, va = learning_curve(SVC(gamma=0.001), X, y, cv=5,
+                               train_sizes=np.linspace(0.1, 1.0, 6))
+for m, a, b in zip(sizes, tr.mean(1), va.mean(1)):
+    print(f&quot;m = {m:4d}   erreur entraînement = {1-a:.3f}   erreur validation = {1-b:.3f}&quot;)
+# Les deux erreurs convergent quand m augmente : c'est la courbe d'apprentissage du chapitre 5.
+</code></pre>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

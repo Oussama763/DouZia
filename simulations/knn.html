@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>k plus proches voisins · DouZia</title>
+<meta name="description" content="Ajoutez des points de trois classes et regardez la frontière de décision changer avec k et la distance.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script><script src="../assets/js/sims/common.js" defer></script><script src="../assets/js/sims/knn.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html" aria-current=page>Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <a href="index.html">Simulations</a> / <span>k plus proches voisins</span></nav>
+<article class="page">
+<h1>k plus proches voisins</h1>
+
+<p>La règle des k plus proches voisins (k-NN) prédit la classe majoritaire parmi les k exemples d'entraînement les plus proches du point à classer. Il n'y a pas de phase d'entraînement : le « modèle » est l'échantillon lui-même.</p>
+
+<div class="sim">
+  <canvas id="cv" aria-label="Régions de décision du k-NN"></canvas>
+  <div class="ctrls">
+    <label>k <input type="range" id="k" min="1" max="45" value="5"><output></output></label>
+    <label>Distance <select id="metric"><option value="l2">euclidienne (L2)</option><option value="l1">Manhattan (L1)</option><option value="linf">Chebyshev (L∞)</option></select></label>
+    <label>Clic ajoute <select id="cls"><option value="0">classe 1 (rond)</option><option value="1">classe 2 (carré)</option><option value="2">classe 3 (triangle)</option></select></label>
+    <button class="b alt" id="gen">Nouvelles données</button><button class="b alt" id="clear">Vider</button>
+  </div>
+  <div class="readout"><span>erreur d'entraînement <b id="tr"></b></span><span>erreur leave-one-out <b id="loo"></b></span></div>
+</div>
+
+<h3 id="a-observer">À observer</h3>
+<ul>
+  <li><strong>k = 1</strong> : l'erreur d'entraînement est nulle (chaque point est son propre voisin) mais la frontière est très découpée : forte variance, surapprentissage.</li>
+  <li><strong>k grand</strong> : la frontière se lisse ; si k approche la taille de la plus petite classe, celle-ci est « avalée » : biais fort.</li>
+  <li>L'<strong>erreur leave-one-out</strong> (chaque point classé par les autres) estime l'erreur de généralisation : cherchez le k qui la minimise. C'est la validation croisée du chapitre 7 avec k-fold = m.</li>
+  <li>Changer de distance change la forme des régions (losanges en L1, carrés en L∞).</li>
+</ul>
+<p>Fiche associée : <a href="../modeles/knn-arbres.html">k-NN et arbres de décision</a>.</p>
+
+</article>
+<nav class="prevnext"><a class="prev" href="descente-gradient.html"><small>Précédent</small>Descente de gradient</a><a class="next" href="kmeans.html"><small>Suivant</small>k-means (apprentissage non supervisé)</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

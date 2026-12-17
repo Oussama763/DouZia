@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>k-means (apprentissage non supervisé) · DouZia</title>
+<meta name="description" content="Suivez l&#x27;algorithme de Lloyd étape par étape et comparez initialisation aléatoire et k-means++.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script><script src="../assets/js/sims/common.js" defer></script><script src="../assets/js/sims/kmeans.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html" aria-current=page>Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <a href="index.html">Simulations</a> / <span>k-means (apprentissage non supervisé)</span></nav>
+<article class="page">
+<h1>k-means (apprentissage non supervisé)</h1>
+
+<p>Le partitionnement (clustering) est la tâche typique de l'apprentissage <strong>non supervisé</strong> (chapitre 1) : les données n'ont pas d'étiquette. k-means cherche k centres <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> qui minimisent l'inertie :</p>
+
+
+
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mopen">(</span><span class="mord mathnormal">μ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3479em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mrel mtight">≤</span><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span><span class="mrel mtight">≤</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8882em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1502em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+
+
+
+<p>L'algorithme de Lloyd alterne deux étapes, et chacune fait baisser J : <strong>affecter</strong> chaque point au centre le plus proche, puis <strong>déplacer</strong> chaque centre au barycentre de ses points.</p>
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Points et centres"></canvas>
+    <canvas id="cv2" aria-label="Inertie au fil des itérations"></canvas>
+  </div>
+  <div class="ctrls">
+    <label>k <input type="range" id="k" min="1" max="7" value="3"><output></output></label>
+    <label>Initialisation <select id="init"><option value="rand">aléatoire</option><option value="pp">k-means++</option></select></label>
+    <button class="b" id="run">Lancer</button><button class="b alt" id="step">Une étape</button>
+    <button class="b alt" id="reinit">Réinitialiser les centres</button><button class="b alt" id="gen">Nouvelles données</button>
+  </div>
+  <div class="readout"><span>prochaine étape : <b id="ph"></b></span><span>inertie J = <b id="in"></b></span></div>
+  <p class="small" id="msg"></p>
+</div>
+
+<h3 id="a-observer">À observer</h3>
+<ul>
+  <li>L'inertie décroît à chaque itération et l'algorithme converge toujours, mais vers un <strong>minimum local</strong> : relancez plusieurs fois l'initialisation aléatoire, la partition finale change parfois.</li>
+  <li><strong>k-means++</strong> choisit les centres initiaux éloignés les uns des autres (probabilité proportionnelle à la distance²) : les mauvaises solutions deviennent rares.</li>
+  <li>L'inertie baisse toujours quand k augmente : elle ne suffit pas pour choisir k (même problème que l'erreur d'entraînement face au surapprentissage).</li>
+</ul>
+
+</article>
+<nav class="prevnext"><a class="prev" href="knn.html"><small>Précédent</small>k plus proches voisins</a></nav>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

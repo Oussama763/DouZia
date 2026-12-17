@@ -1,0 +1,6 @@
+{
+  "name": "douzia-build",
+  "private": true,
+  "description": "Outils de génération du site (rendu des formules avec KaTeX)",
+  "dependencies": { "katex": "0.16.22" }
+}

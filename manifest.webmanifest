@@ -1,0 +1,11 @@
+{
+  "name": "DouZia — Machine Learning pour l'ingénierie IA",
+  "short_name": "DouZia",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#0f5c4d",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

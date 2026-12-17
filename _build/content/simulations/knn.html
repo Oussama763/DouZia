@@ -1,0 +1,26 @@
+title: k plus proches voisins
+description: Ajoutez des points de trois classes et regardez la frontière de décision changer avec k et la distance.
+script: sims/knn.js
+toc: no
+---
+<p>La règle des k plus proches voisins (k-NN) prédit la classe majoritaire parmi les k exemples d'entraînement les plus proches du point à classer. Il n'y a pas de phase d'entraînement : le « modèle » est l'échantillon lui-même.</p>
+
+<div class="sim">
+  <canvas id="cv" aria-label="Régions de décision du k-NN"></canvas>
+  <div class="ctrls">
+    <label>k <input type="range" id="k" min="1" max="45" value="5"><output></output></label>
+    <label>Distance <select id="metric"><option value="l2">euclidienne (L2)</option><option value="l1">Manhattan (L1)</option><option value="linf">Chebyshev (L∞)</option></select></label>
+    <label>Clic ajoute <select id="cls"><option value="0">classe 1 (rond)</option><option value="1">classe 2 (carré)</option><option value="2">classe 3 (triangle)</option></select></label>
+    <button class="b alt" id="gen">Nouvelles données</button><button class="b alt" id="clear">Vider</button>
+  </div>
+  <div class="readout"><span>erreur d'entraînement <b id="tr"></b></span><span>erreur leave-one-out <b id="loo"></b></span></div>
+</div>
+
+<h3 id="a-observer">À observer</h3>
+<ul>
+  <li><strong>k = 1</strong> : l'erreur d'entraînement est nulle (chaque point est son propre voisin) mais la frontière est très découpée : forte variance, surapprentissage.</li>
+  <li><strong>k grand</strong> : la frontière se lisse ; si k approche la taille de la plus petite classe, celle-ci est « avalée » : biais fort.</li>
+  <li>L'<strong>erreur leave-one-out</strong> (chaque point classé par les autres) estime l'erreur de généralisation : cherchez le k qui la minimise. C'est la validation croisée du chapitre 7 avec k-fold = m.</li>
+  <li>Changer de distance change la forme des régions (losanges en L1, carrés en L∞).</li>
+</ul>
+<p>Fiche associée : <a href="../modeles/knn-arbres.html">k-NN et arbres de décision</a>.</p>

@@ -1,0 +1,43 @@
+title: Dimension VC et pulvérisation
+description: Placez des points, choisissez une classe d'hypothèses et vérifiez si elle réalise tous les étiquetages.
+script: sims/dimension-vc.js
+toc: no
+---
+<p>Une classe H <strong>pulvérise</strong> un ensemble C de n points si elle réalise ses $2^n$ étiquetages possibles. La dimension VC est la taille du plus grand ensemble pulvérisé. Cette page énumère tous les étiquetages des points que vous placez et teste, pour chacun, s'il existe une hypothèse de H qui le réalise.</p>
+
+<style>
+.labs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.lab{font:12px ui-monospace,monospace;padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+.lab.yes{background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.lab.no{background:color-mix(in srgb,var(--bad) 22%,transparent);font-weight:700}
+</style>
+
+<div class="sim">
+  <div class="ctrls">
+    <label>Classe H <select id="cls">
+      <option value="thr">Seuils sur ℝ : 1[x &lt; a]</option>
+      <option value="int">Intervalles sur ℝ</option>
+      <option value="rect">Rectangles alignés (ℝ²)</option>
+      <option value="half">Demi-plans (ℝ²)</option>
+    </select></label>
+    <button class="b alt" id="preset">Configuration pulvérisée</button>
+    <button class="b alt" id="clear">Vider</button>
+  </div>
+  <canvas id="cv" aria-label="Points à étiqueter"></canvas>
+  <p class="small">Cliquez pour ajouter un point (7 au maximum), cliquez sur un point pour le retirer. Les points sont nommés a, b, c… ; chaque étiquette ci-dessous donne les labels dans cet ordre (1 = positif).</p>
+  <div class="readout"><span>étiquetages réalisables : <b id="count"></b></span><span>d<sub>VC</sub>(H) théorique : <b id="vc"></b></span></div>
+  <p id="verdict"></p>
+  <div class="labs" id="grid"></div>
+</div>
+
+<h3 id="exercices-guides">Exercices guidés</h3>
+<ol>
+  <li><strong>Seuils.</strong> Placez 2 points : l'étiquetage « a = 0, b = 1 » (a à gauche) est impossible. Aucun couple n'est pulvérisé, donc d<sub>VC</sub> = 1.</li>
+  <li><strong>Intervalles.</strong> 2 points sont pulvérisés ; avec 3 points, l'étiquetage 1-0-1 (dans l'ordre gauche → droite) est toujours impossible : d<sub>VC</sub> = 2.</li>
+  <li><strong>Rectangles.</strong> Le losange de 4 points est pulvérisé. Ajoutez un 5ᵉ point : quelle que soit sa position, au moins un étiquetage échoue. d<sub>VC</sub> = 4.</li>
+  <li><strong>Demi-plans.</strong> 3 points non alignés sont pulvérisés. Alignez-les : l'étiquetage 1-0-1 devient impossible. Avec 4 points, l'étiquetage « XOR » (diagonales opposées) échoue toujours. d<sub>VC</sub> = 3 = d + 1 pour d = 2.</li>
+</ol>
+
+<div class="box warn"><p>Montrer d<sub>VC</sub>(H) = d exige deux preuves : <strong>un</strong> ensemble de taille d pulvérisé, et <strong>aucun</strong> ensemble de taille d + 1 pulvérisé. Un seul contre-exemple de taille d + 1 ne suffit pas.</p></div>
+
+<p>Cours associé : <a href="../cours/chapitre-4.html">chapitre 4, dimension VC</a>.</p>

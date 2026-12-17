@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiches modèles · DouZia</title>
+<meta name="description" content="Les modèles de classification et de régression de la partie 2 du cours, chacun sur une page.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html"><img src="../assets/img/icon.svg" alt="" width="28" height="28"><span>DouZia</span></a>
+    <nav class="menu" aria-label="Menu principal"><a href="../index.html">Accueil</a><a href="../cours/index.html">Cours</a><a href="../modeles/index.html" aria-current=page>Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a></nav>
+    <button class="theme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> / <span>Modèles</span></nav>
+<article class="page">
+<h1>Fiches modèles</h1>
+
+<p>La partie 2 du cours applique la théorie à des modèles concrets. Chaque fiche donne la classe d'hypothèses H, la fonction de perte, l'algorithme d'apprentissage, sa complexité (dimension VC ou nombre de paramètres), ses hyperparamètres et un exemple en Python avec scikit-learn.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Données</th>
+<th>Sans bruit</th>
+<th>Avec bruit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linéairement séparables</td>
+<td>Perceptron (PLA), Hard-SVM</td>
+<td>Pocket, Adaline, Soft-SVM, régression logistique</td>
+</tr>
+<tr>
+<td>Non linéairement séparables</td>
+<td>Transformation non linéaire + modèle linéaire, noyaux</td>
+<td>MLP, arbres, k-NN</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les fiches renvoient au livre <em>Understanding Machine Learning</em> (S. Shalev-Shwartz, S. Ben-David), qui traite ces modèles dans ses chapitres 9 à 20.</p><div class="cards"><a class="card" href="perceptron.html"><span class="card-num">01</span><strong>Perceptron et séparateurs linéaires</strong><span>Demi-espaces, algorithme PLA, théorème de Novikoff, Pocket et Adaline.</span></a><a class="card" href="regression.html"><span class="card-num">02</span><strong>Régression linéaire, polynomiale et logistique</strong><span>Moindres carrés, équations normales, transformation non linéaire, régression logistique et entropie croisée.</span></a><a class="card" href="descente-gradient.html"><span class="card-num">03</span><strong>Descente de gradient et SGD</strong><span>Gradient, choix du pas, convergence pour les fonctions convexes, gradient stochastique, momentum.</span></a><a class="card" href="regularisation.html"><span class="card-num">04</span><strong>Régularisation</strong><span>Ridge (L2), Lasso (L1), lien avec SRM, stabilité et compromis ajustement / stabilité.</span></a><a class="card" href="svm-noyaux.html"><span class="card-num">05</span><strong>SVM et méthodes à noyaux</strong><span>Marge, Hard-SVM, Soft-SVM et perte hinge, astuce du noyau, SVR.</span></a><a class="card" href="knn-arbres.html"><span class="card-num">06</span><strong>k plus proches voisins et arbres de décision</strong><span>Règle k-NN, malédiction de la dimension, arbres ID3, gain d&#x27;information, élagage, forêts aléatoires.</span></a><a class="card" href="reseaux-neurones.html"><span class="card-num">07</span><strong>Réseaux de neurones (MLP)</strong><span>Perceptron multicouche, fonctions d&#x27;activation, expressivité, dimension VC, rétropropagation.</span></a></div>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>DouZia</strong> — Machine Learning pour l'ingénierie IA.</p>
+    <nav class="foot-links"><a href="../cours/index.html">Cours</a><a href="../modeles/index.html">Modèles</a><a href="../simulations/index.html">Simulations</a><a href="../exercices/index.html">Exercices</a><a href="../qcm/index.html">QCM</a><a href="../formulaire/index.html">Formulaire</a><a href="../ressources/index.html">Ressources</a><a href="../glossaire/index.html">Glossaire</a><a href="../a-propos/index.html">À propos</a></nav>
+    <p class="small">Contenu pédagogique fondé sur le cours <em>Machine Learning: Theory and Algorithms</em> (ENSIAS) et sur le livre <em>Understanding Machine Learning</em> de S. Shalev-Shwartz et S. Ben-David.</p>
+  </div>
+</footer>
+<div id="offline" class="offline" hidden>Hors ligne : vous consultez la version enregistrée.</div>
+</body>
+</html>

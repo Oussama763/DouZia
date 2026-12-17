@@ -1,0 +1,32 @@
+title: k-means (apprentissage non supervisé)
+description: Suivez l'algorithme de Lloyd étape par étape et comparez initialisation aléatoire et k-means++.
+script: sims/kmeans.js
+toc: no
+---
+<p>Le partitionnement (clustering) est la tâche typique de l'apprentissage <strong>non supervisé</strong> (chapitre 1) : les données n'ont pas d'étiquette. k-means cherche k centres $\mu_1, \dots, \mu_k$ qui minimisent l'inertie :</p>
+
+$$J(\mu) = \sum_{i=1}^{m} \min_{1 \le j \le k} \|x_i - \mu_j\|^2$$
+
+<p>L'algorithme de Lloyd alterne deux étapes, et chacune fait baisser J : <strong>affecter</strong> chaque point au centre le plus proche, puis <strong>déplacer</strong> chaque centre au barycentre de ses points.</p>
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Points et centres"></canvas>
+    <canvas id="cv2" aria-label="Inertie au fil des itérations"></canvas>
+  </div>
+  <div class="ctrls">
+    <label>k <input type="range" id="k" min="1" max="7" value="3"><output></output></label>
+    <label>Initialisation <select id="init"><option value="rand">aléatoire</option><option value="pp">k-means++</option></select></label>
+    <button class="b" id="run">Lancer</button><button class="b alt" id="step">Une étape</button>
+    <button class="b alt" id="reinit">Réinitialiser les centres</button><button class="b alt" id="gen">Nouvelles données</button>
+  </div>
+  <div class="readout"><span>prochaine étape : <b id="ph"></b></span><span>inertie J = <b id="in"></b></span></div>
+  <p class="small" id="msg"></p>
+</div>
+
+<h3 id="a-observer">À observer</h3>
+<ul>
+  <li>L'inertie décroît à chaque itération et l'algorithme converge toujours, mais vers un <strong>minimum local</strong> : relancez plusieurs fois l'initialisation aléatoire, la partition finale change parfois.</li>
+  <li><strong>k-means++</strong> choisit les centres initiaux éloignés les uns des autres (probabilité proportionnelle à la distance²) : les mauvaises solutions deviennent rares.</li>
+  <li>L'inertie baisse toujours quand k augmente : elle ne suffit pas pour choisir k (même problème que l'erreur d'entraînement face au surapprentissage).</li>
+</ul>

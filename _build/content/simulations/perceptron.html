@@ -1,0 +1,42 @@
+title: Perceptron (PLA) et Pocket
+description: Regardez l'algorithme du perceptron corriger sa droite point par point, avec ou sans bruit.
+script: sims/perceptron.js
+---
+<p>Le perceptron cherche un hyperplan $w_0 + w_1x_1 + w_2x_2 = 0$ qui sépare deux classes. À chaque itération, il choisit un point mal classé $(x_i, y_i)$ et corrige $w \leftarrow w + y_i\,x_i$. Si les données sont linéairement séparables, il converge en un nombre fini d'étapes. Sinon, il ne s'arrête jamais : l'algorithme <strong>Pocket</strong> garde alors en poche le meilleur $w$ rencontré.</p>
+
+<div class="sim">
+  <canvas id="cv" aria-label="Plan des données et droite du perceptron"></canvas>
+  <div class="ctrls">
+    <button class="b" id="run">Lancer</button>
+    <button class="b alt" id="step">Une itération</button>
+    <button class="b alt" id="reset">Réinitialiser w</button>
+    <button class="b alt" id="gen">Nouvelles données</button>
+    <button class="b alt" id="clear">Vider</button>
+  </div>
+  <div class="ctrls">
+    <label>Points <input type="range" id="npts" min="10" max="150" value="40"><output></output></label>
+    <label>Bruit <input type="range" id="noise" min="0" max="30" value="0"><output></output></label>
+    <label>Vitesse <input type="range" id="speed" min="10" max="600" value="150" step="10"><output></output></label>
+  </div>
+  <div class="ctrls">
+    <label>Clic ajoute la classe <select id="cls"><option value="1">+1 (rond)</option><option value="-1">−1 (carré)</option></select></label>
+    <label><input type="checkbox" id="pocket"> Afficher Pocket</label>
+    <label><input type="checkbox" id="showTarget" checked> Cible f (pointillés)</label>
+  </div>
+  <div class="readout">
+    <span>itération <b id="it">0</b></span><span>erreurs PLA <b id="err"></b></span>
+    <span>erreurs Pocket <b id="perr"></b></span><span>w = <b id="wv"></b></span>
+  </div>
+  <p class="small" id="msg"></p>
+</div>
+
+<h3 id="a-observer">À observer</h3>
+<ul>
+  <li><strong>Sans bruit</strong>, le PLA finit toujours par converger. Le nombre d'itérations augmente quand les deux classes sont très proches (marge faible).</li>
+  <li><strong>Avec 10 % de bruit</strong>, les données ne sont plus séparables : la droite du PLA oscille sans fin. Cochez « Pocket » : la droite noire devient la meilleure solution rencontrée, et la droite pointillée fine montre le PLA qui continue d'errer.</li>
+  <li>Cliquez dans le plan pour ajouter vos propres points (Maj + clic ou clic droit pour l'autre classe) et créer un cas non séparable à la main.</li>
+</ul>
+
+<div class="box thm"><p><strong>Théorème de convergence (Novikoff).</strong> Si $\|x_i\| \le R$ et s'il existe $w^*$ avec $\|w^*\|=1$ et $y_i\langle w^*, x_i\rangle \ge \gamma > 0$ pour tout $i$, alors le PLA fait au plus $(R/\gamma)^2$ corrections.</p></div>
+
+<p>Pour aller plus loin : <a href="../modeles/perceptron.html">fiche Perceptron et séparateurs linéaires</a> · <a href="dimension-vc.html">dimension VC des demi-plans</a>.</p>

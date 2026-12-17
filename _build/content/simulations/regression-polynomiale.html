@@ -1,0 +1,44 @@
+title: Régression polynomiale et surapprentissage
+description: Faites varier le degré, la taille de l'échantillon et la régularisation ; suivez erreur d'entraînement et de validation.
+script: sims/regression.js
+---
+<p>On observe $m$ points bruités d'une fonction cible $f(x) = \sin(2\pi x)$ : $y = f(x) + \varepsilon$ avec $\varepsilon \sim \mathcal{N}(0, \sigma^2)$. On ajuste un polynôme de degré $d$ par moindres carrés, éventuellement pénalisé (ridge) :</p>
+
+$$h_S = \arg\min_{w \in \mathbb{R}^{d+1}} \frac{1}{m}\sum_{i=1}^{m}\big(h_w(x_i) - y_i\big)^2 + \lambda \|w\|^2$$
+
+<div class="sim">
+  <div class="sim-row two">
+    <canvas id="cv" aria-label="Données et polynôme ajusté"></canvas>
+    <canvas id="cv2" aria-label="Erreurs en fonction du degré"></canvas>
+  </div>
+  <div class="legend"><span><i style="background:var(--c1)"></i>entraînement</span><span><i style="background:var(--c3)"></i>validation (100 points)</span><span><i style="background:var(--c2)"></i>polynôme h<sub>S</sub></span><span><i style="background:var(--muted)"></i>cible f</span></div>
+  <div class="ctrls">
+    <label>Degré d <input type="range" id="deg" min="0" max="12" value="3"><output></output></label>
+    <label>m <input type="range" id="m" min="5" max="100" value="15"><output></output></label>
+    <label>Bruit σ <input type="range" id="sig" min="0" max="80" value="25"><output></output></label>
+    <label>λ <input type="range" id="lam" min="-12" max="1" value="-12"><output></output></label>
+  </div>
+  <div class="ctrls">
+    <button class="b alt" id="new">Nouvel échantillon</button>
+    <label><input type="checkbox" id="showVal"> Afficher les points de validation</label>
+  </div>
+  <div class="readout">
+    <span>L<sub>S</sub> = <b id="etr"></b></span><span>L<sub>V</sub> = <b id="eva"></b></span>
+    <span>écart = <b id="gap"></b></span><span>‖w‖ = <b id="norm"></b></span>
+    <span>meilleur degré (validation) = <b id="best"></b></span>
+  </div>
+  <p class="small">Diagnostic : <b id="verdict"></b></p>
+</div>
+
+<h3 id="experiences">Expériences à faire</h3>
+<ol>
+  <li><strong>Sous-apprentissage.</strong> Degré 0 ou 1 : la droite ne peut pas suivre la sinusoïde. L<sub>S</sub> et L<sub>V</sub> sont toutes deux grandes : c'est le <em>biais</em>.</li>
+  <li><strong>Surapprentissage.</strong> m = 15, degré 10 à 12 : le polynôme passe presque par tous les points (L<sub>S</sub> ≈ 0) mais oscille violemment entre eux ; L<sub>V</sub> explose. C'est la <em>variance</em>. Notez que ‖w‖ devient énorme.</li>
+  <li><strong>Plus de données.</strong> Gardez le degré 10 et montez m à 100 : le surapprentissage disparaît presque. La complexité de l'échantillon compense celle du modèle (chapitre 5).</li>
+  <li><strong>Régularisation.</strong> Revenez à m = 15, degré 12, puis augmentez λ jusqu'à 1e−4 ou 1e−3 : la courbe se lisse et L<sub>V</sub> chute. Trop de λ (1e0) ramène au sous-apprentissage.</li>
+  <li><strong>Bruit.</strong> Avec σ = 0, même un degré élevé généralise assez bien ; avec σ = 0,6, le meilleur degré baisse. On ne peut pas faire mieux que l'erreur σ² (bruit irréductible).</li>
+</ol>
+
+<p>Le graphique de droite est la <strong>courbe de sélection de modèle</strong> du chapitre 7 : l'erreur d'entraînement décroît toujours avec le degré, l'erreur de validation forme une cuvette dont le minimum indique le bon modèle.</p>
+
+<p>Cours associé : <a href="../cours/chapitre-5.html">chapitre 5, biais / variance</a> · <a href="../cours/chapitre-7.html">chapitre 7, validation</a> · <a href="../modeles/regularisation.html">fiche Régularisation</a>.</p>
