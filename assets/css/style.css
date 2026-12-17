@@ -179,3 +179,5 @@ button.b:disabled{opacity:.5;cursor:default}
 .math-block.multi .katex-display{margin:0}
 .home-list{padding-left:1.3em}
 .home-list li{margin:.35em 0}
+.foot .gh{display:inline-flex;align-items:center;gap:5px;margin-left:6px;color:var(--muted)}
+.foot .gh:hover{color:var(--acc)}

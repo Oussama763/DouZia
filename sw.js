@@ -2,7 +2,7 @@
 // Stratégie : tout le site est mis en cache à la première visite ;
 // ensuite chaque page s'affiche depuis le cache (instantané, même hors ligne)
 // et se met à jour en arrière-plan quand le réseau est disponible.
-const CACHE = 'douzia-22f4e7b34a';
+const CACHE = 'douzia-2dce04ade4';
 const FILES = [
  "./",
  "index.html",
