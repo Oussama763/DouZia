@@ -25,7 +25,7 @@
     ML.$('norm').textContent = ML.fmt(Math.sqrt(h.w.reduce((s, v) => s + v * v, 0)), 1);
     // courbe erreur vs degré
     const pts = { tr: [], va: [] }; let best = 0, bv = Infinity;
-    for (let d = 0; d <= 12; d++) {
+    for (let d = 0; d <= 20; d++) {
       const hd = ML.polyfit(tr.x, tr.y, d, lam());
       const a = ML.mse(hd, tr.x, tr.y), b = ML.mse(hd, va.x, va.y);
       pts.tr.push([d, a]); pts.va.push([d, b]); if (b < bv) { bv = b; best = d; }
@@ -33,7 +33,7 @@
     ML.lineChart(g, [
       { name: 'Erreur de validation', color: k.c[2], pts: pts.va },
       { name: "Erreur d'entraînement", color: k.c[0], pts: pts.tr },
-    ], { xlabel: 'degré du polynôme', ylabel: 'erreur quadratique (log)', x0: 0, x1: 12, logy: true, logmax: 1, xticks: [0, 3, 6, 9, 12], vline: deg });
+    ], { xlabel: 'degré du polynôme', ylabel: 'erreur quadratique (log)', x0: 0, x1: 20, logy: true, logmax: 1, xticks: [0, 4, 8, 12, 16, 20], vline: deg });
     ML.$('best').textContent = best;
     let verdict = 'bon compromis';
     if (deg < best && eTr > sigma * sigma * 1.6) verdict = 'sous-apprentissage (biais élevé)';

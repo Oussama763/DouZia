@@ -42,7 +42,7 @@
   </div>
   <div class="legend"><span><i style="background:var(--c1)"></i>entraînement</span><span><i style="background:var(--c3)"></i>validation (100 points)</span><span><i style="background:var(--c2)"></i>polynôme h<sub>S</sub></span><span><i style="background:var(--muted)"></i>cible f</span></div>
   <div class="ctrls">
-    <label>Degré d <input type="range" id="deg" min="0" max="12" value="3"><output></output></label>
+    <label>Degré d <input type="range" id="deg" min="0" max="20" value="3"><output></output></label>
     <label>m <input type="range" id="m" min="5" max="100" value="15"><output></output></label>
     <label>Bruit σ <input type="range" id="sig" min="0" max="80" value="25"><output></output></label>
     <label>λ <input type="range" id="lam" min="-12" max="1" value="-12"><output></output></label>
@@ -62,7 +62,7 @@
 <h3 id="experiences">Expériences à faire</h3>
 <ol>
   <li><strong>Sous-apprentissage.</strong> Degré 0 ou 1 : la droite ne peut pas suivre la sinusoïde. L<sub>S</sub> et L<sub>V</sub> sont toutes deux grandes : c'est le <em>biais</em>.</li>
-  <li><strong>Surapprentissage.</strong> m = 15, degré 10 à 12 : le polynôme passe presque par tous les points (L<sub>S</sub> ≈ 0) mais oscille violemment entre eux ; L<sub>V</sub> explose. C'est la <em>variance</em>. Notez que ‖w‖ devient énorme.</li>
+  <li><strong>Surapprentissage.</strong> m = 15, degré 10 à 20 : le polynôme passe presque par tous les points (L<sub>S</sub> ≈ 0) mais oscille violemment entre eux ; L<sub>V</sub> explose. C'est la <em>variance</em>. Notez que ‖w‖ devient énorme.</li>
   <li><strong>Plus de données.</strong> Gardez le degré 10 et montez m à 100 : le surapprentissage disparaît presque. La complexité de l'échantillon compense celle du modèle (chapitre 5).</li>
   <li><strong>Régularisation.</strong> Revenez à m = 15, degré 12, puis augmentez λ jusqu'à 1e−4 ou 1e−3 : la courbe se lisse et L<sub>V</sub> chute. Trop de λ (1e0) ramène au sous-apprentissage.</li>
   <li><strong>Bruit.</strong> Avec σ = 0, même un degré élevé généralise assez bien ; avec σ = 0,6, le meilleur degré baisse. On ne peut pas faire mieux que l'erreur σ² (bruit irréductible).</li>
